@@ -1,0 +1,22 @@
+# Core
+pandas
+numpy
+requests
+python-dotenv
+matplotlib
+
+# Notebook
+jupyter
+ipykernel
+
+# RAG / Embedding / Vector DB
+sentence-transformers
+faiss-cpu
+scikit-learn
+
+# LLM / UI
+google-genai
+gradio
+
+# Utilities
+markdown
