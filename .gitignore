@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Data: keep folder structure only
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/data/sample/.gitkeep
+
+# Generated RAG index
+/rag_index/*
+!/rag_index/.gitkeep
+
+# Large model/cache files
+*.faiss
+*.index
+*.pkl
+*.joblib
+*.pt
+*.bin
+.cache/
