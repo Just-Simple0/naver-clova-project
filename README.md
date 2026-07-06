@@ -36,11 +36,56 @@ naver-clova-project/
 ├─ figures/
 ├─ rag_index/
 └─ docs/
+   ├─ ncp_jupyter_setup.md
    ├─ project_plan.md
    └─ demo_questions.md
 ```
 
-## 실행 방법
+## Naver Cloud Jupyter 실행 방법
+
+이 프로젝트는 **Naver Cloud 서버의 Jupyter Notebook**에서 실행하는 것을 기준으로 합니다. 서버에서 Jupyter가 이미 열려 있다면 아래만 진행하면 됩니다.
+
+```bash
+cd ~
+git clone https://github.com/Just-Simple0/naver-clova-project.git
+cd naver-clova-project
+git checkout feat/rag-chatbot
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+`.env` 파일에 개인 API 키를 입력합니다. `.env`는 GitHub에 올리지 않습니다.
+
+```env
+DATA_GO_KR_SERVICE_KEY=your_public_data_key
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL_ID=gemini-2.5-flash
+RAG_TOP_K=4
+RAG_SCORE_THRESHOLD=0.5
+```
+
+Jupyter 화면에서 아래 노트북을 순서대로 실행합니다.
+
+1. `notebooks/01_data_analysis.ipynb`  
+   API 수집, 전처리, EDA, 분석 리포트 생성
+
+2. `notebooks/02_rag_chatbot.ipynb`  
+   분석 리포트 로딩, 청킹, FAISS 인덱스 생성, Gradio 챗봇 실행
+
+Naver Cloud 서버/Jupyter 최초 설정은 `docs/ncp_jupyter_setup.md`를 참고합니다.
+
+## NCP 포트 체크
+
+- Jupyter 접속: 서버 공인 IP의 `8888` 포트 사용
+- Gradio 직접 접속: 서버 공인 IP의 `7860` 포트 사용 가능
+- Gradio 공유 링크 사용: `demo.launch(share=True)` 사용 시 `gradio.live` 링크로 접속 가능
+
+포트가 막혀 있으면 Naver Cloud ACG에서 해당 포트를 허용해야 합니다.
+
+## 로컬 실행 방법
+
+로컬 PC에서 테스트할 때만 가상환경을 사용합니다.
 
 ```bash
 git clone https://github.com/Just-Simple0/naver-clova-project.git
@@ -50,21 +95,6 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
-
-`.env` 파일에 개인 API 키를 입력합니다. `.env`는 GitHub에 올리지 않습니다.
-
-```env
-DATA_GO_KR_SERVICE_KEY=your_public_data_key
-GEMINI_API_KEY=your_gemini_api_key
-```
-
-## 노트북 실행 순서
-
-1. `notebooks/01_data_analysis.ipynb`  
-   API 수집, 전처리, EDA, 분석 리포트 생성
-
-2. `notebooks/02_rag_chatbot.ipynb`  
-   분석 리포트 로딩, 청킹, FAISS 인덱스 생성, Gradio 챗봇 실행
 
 ## Git 협업 규칙
 
