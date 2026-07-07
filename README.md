@@ -13,8 +13,8 @@
 
 | 담당 | 역할 | 주요 산출물 |
 |---|---|---|
-| 개발자 A | 데이터/API/분석 | `notebooks/01_data_analysis.ipynb`, `reports/charger_analysis.md`, `figures/` |
-| 개발자 B | RAG/챗봇/GitHub | `notebooks/02_rag_chatbot.ipynb`, GitHub 구조, README, Gradio 데모 |
+| 김재민 | 데이터/API/분석 | `notebooks/01_data_analysis.ipynb`, `reports/charger_analysis.md`, `figures/` |
+| 김태환 | RAG/챗봇/GitHub | `notebooks/02_rag_chatbot.ipynb`, GitHub 구조, README, Gradio 데모 |
 
 ## 폴더 구조
 
