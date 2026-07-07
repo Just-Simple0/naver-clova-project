@@ -78,6 +78,7 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL_ID=gemini-2.5-flash
 RAG_TOP_K=4
 RAG_SCORE_THRESHOLD=0.5
+STREAMLIT_SERVER_PORT=7860
 ```
 
 API 키는 절대 GitHub에 커밋하지 않습니다.
@@ -93,12 +94,18 @@ notebooks/02_rag_chatbot.ipynb
 
 개발자 B만 먼저 테스트할 경우 `reports/charger_analysis.md` placeholder 문서로도 RAG 구조 실행은 가능합니다. 다만 최종 답변 품질은 개발자 A가 실제 분석 결과를 리포트에 반영한 뒤 확인합니다.
 
-## 7. Gradio 접속
+## 7. Streamlit 접속
 
-`notebooks/02_rag_chatbot.ipynb` 마지막 셀은 Gradio 앱을 실행합니다.
+`notebooks/02_rag_chatbot.ipynb` 마지막 셀은 Streamlit 앱을 실행합니다.
 
-- `share=True`: `gradio.live` 공유 링크로 접속
-- `server_name="0.0.0.0"`, `server_port=7860`: 서버 공인 IP의 7860 포트로 직접 접속 가능
+노트북 밖 터미널에서 직접 실행할 경우:
+
+```bash
+streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port 7860
+```
+
+- `--server.address 0.0.0.0`: 서버 외부 접속 허용
+- `--server.port 7860`: 서버 공인 IP의 7860 포트 사용
 
 직접 접속 URL 예시:
 
@@ -117,7 +124,7 @@ sudo netstat -nap | grep 8888
 sudo kill -9 <프로세스번호>
 ```
 
-Gradio 7860 포트가 이미 점유된 경우:
+Streamlit 7860 포트가 이미 점유된 경우:
 
 ```bash
 sudo netstat -nap | grep 7860

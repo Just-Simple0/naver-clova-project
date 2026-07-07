@@ -28,7 +28,7 @@
 | 담당 | 역할 | 산출물 |
 |---|---|---|
 | 개발자 A | API 수집, 전처리, EDA, 리포트 생성 | `01_data_analysis.ipynb`, `charger_analysis.md`, 그래프 |
-| 개발자 B | GitHub 구조, RAG, Gradio 챗봇, README | `02_rag_chatbot.ipynb`, RAG 데모, 실행 가이드 |
+| 개발자 B | GitHub 구조, RAG, Streamlit 웹 UI, README | `02_rag_chatbot.ipynb`, `streamlit_app.py`, RAG 데모, 실행 가이드 |
 
 ## 2일 일정
 
@@ -40,7 +40,7 @@
 ### Day 2
 
 - A: 분석 결과 확정, 리포트 업데이트, 발표용 그래프 정리
-- B: Gradio 챗봇 완성, 문서 밖 질문 거부 처리, README 보완
+- B: Streamlit 챗봇 UI 완성, 문서 밖 질문 거부 처리, README 보완
 
 ## 완료 기준
 
