@@ -115,7 +115,7 @@ def render_header(engine: RagEngine) -> None:
 
 def render_examples() -> None:
     st.markdown(
-        '<div class="panel-title" style="color:#182026;">예시 질문</div>',
+        '<div class="panel-title">예시 질문</div>',
         unsafe_allow_html=True,
     )
     cols = st.columns(2)
@@ -136,7 +136,7 @@ def queue_question(question: str) -> None:
 
 def render_chat_history() -> None:
     st.markdown(
-        '<div class="panel-title chat-title" style="color:#182026;">질문과 답변</div>',
+        '<div class="panel-title chat-title">질문과 답변</div>',
         unsafe_allow_html=True,
     )
     if not st.session_state.messages:
@@ -154,7 +154,7 @@ def render_chat_history() -> None:
 
 def render_context_panel() -> None:
     st.markdown(
-        '<div class="panel-title" style="color:#182026;">최근 근거</div>',
+        '<div class="panel-title">최근 근거</div>',
         unsafe_allow_html=True,
     )
     latest = latest_assistant_message()
@@ -185,21 +185,6 @@ def inject_styles() -> None:
     st.markdown(
         """
         <style>
-        :root {
-            --surface: #ffffff;
-            --ink: #182026;
-            --muted: #5f6f7a;
-            --line: #dbe5df;
-            --green: #16775b;
-            --blue: #265fbd;
-            --amber: #9a6a12;
-        }
-
-        .stApp {
-            background: #f6f8f7;
-            color: var(--ink);
-        }
-
         .block-container {
             max-width: 1180px;
             padding-top: 2rem;
@@ -212,16 +197,17 @@ def inject_styles() -> None:
             justify-content: space-between;
             gap: 1.5rem;
             padding: 1.4rem 0 1.2rem;
-            border-bottom: 1px solid var(--line);
+            border-bottom: 1px solid rgba(128, 128, 128, 0.28);
             margin-bottom: 1.4rem;
         }
 
         .eyebrow {
-            color: var(--green);
+            color: inherit;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0;
             margin: 0 0 0.35rem;
+            opacity: 0.75;
         }
 
         .app-header h1 {
@@ -229,14 +215,15 @@ def inject_styles() -> None:
             line-height: 1.03;
             margin: 0;
             letter-spacing: 0;
-            color: var(--ink);
+            color: inherit;
         }
 
         .lede {
             margin: 0.75rem 0 0;
-            color: var(--muted);
+            color: inherit;
             font-size: 1rem;
             max-width: 40rem;
+            opacity: 0.75;
         }
 
         .header-stats {
@@ -248,91 +235,30 @@ def inject_styles() -> None:
         }
 
         .header-stats span {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            color: var(--muted);
+            background: transparent;
+            border: 1px solid rgba(128, 128, 128, 0.35);
+            color: inherit;
             border-radius: 999px;
             padding: 0.42rem 0.7rem;
             font-size: 0.82rem;
             white-space: nowrap;
+            opacity: 0.75;
         }
 
         .panel-title {
-            color: var(--ink) !important;
             font-weight: 700;
             margin: 0.25rem 0 0.75rem;
-        }
-
-        .panel-title * {
-            color: var(--ink) !important;
         }
 
         .chat-title {
             margin-top: 1.2rem;
         }
 
-        div[data-testid="stChatMessage"] {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.85rem;
-            margin-bottom: 0.85rem;
-        }
-
-        div[data-testid="stChatMessage"] p,
-        div[data-testid="stChatMessage"] li,
-        div[data-testid="stChatMessage"] span,
-        div[data-testid="stChatMessage"] div {
-            color: var(--ink) !important;
-        }
-
         div[data-testid="stButton"] button {
             border-radius: 8px;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--ink);
             min-height: 2.8rem;
             white-space: normal;
             text-align: left;
-        }
-
-        div[data-testid="stButton"] button:hover {
-            border-color: var(--green);
-            color: var(--green);
-        }
-
-        div[data-testid="stMetric"] {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.8rem;
-        }
-
-        div[data-testid="stMetric"] label,
-        div[data-testid="stMetric"] div,
-        div[data-testid="stMetric"] p {
-            color: var(--ink) !important;
-        }
-
-        div[data-testid="stExpander"] details {
-            background: var(--surface);
-            border-color: var(--line);
-            color: var(--ink);
-        }
-
-        div[data-testid="stExpander"] summary,
-        div[data-testid="stExpander"] summary p,
-        div[data-testid="stExpander"] summary span,
-        div[data-testid="stExpander"] div,
-        div[data-testid="stExpander"] p {
-            color: var(--ink) !important;
-        }
-
-        div[data-testid="stCodeBlock"],
-        div[data-testid="stCodeBlock"] pre,
-        div[data-testid="stCodeBlock"] code {
-            background: #eef3f1 !important;
-            color: var(--ink) !important;
         }
 
         @media (max-width: 760px) {
