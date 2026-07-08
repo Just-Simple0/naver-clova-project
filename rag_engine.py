@@ -13,6 +13,8 @@ from google import genai
 from google.genai import types
 from sentence_transformers import SentenceTransformer
 
+from residence_calculator import maybe_answer_residence_question
+
 
 DEFAULT_EMBEDDING_MODEL_ID = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 DEFAULT_SYSTEM_PROMPT = " ".join(
@@ -138,6 +140,28 @@ class RagEngine:
         question = question.strip()
         if not question:
             return RagResponse("질문을 입력해 주세요.", "", [], 0.0)
+
+        residence_answer = maybe_answer_residence_question(
+            question,
+            self.config.project_root / "data" / "processed" / "charger_clean.csv",
+        )
+        if residence_answer is not None:
+            hits = []
+            if residence_answer.context:
+                hits.append(
+                    RagHit(
+                        source="charger_clean.csv",
+                        chunk_id=0,
+                        text=residence_answer.context,
+                        score=residence_answer.score,
+                    )
+                )
+            return RagResponse(
+                residence_answer.answer,
+                residence_answer.context,
+                hits,
+                residence_answer.score,
+            )
 
         hits = self.retrieve(question)
         top_score = max((hit.score for hit in hits), default=0.0)
